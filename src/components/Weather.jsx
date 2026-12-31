@@ -74,7 +74,7 @@ const Weather = () => {
       const icon = allIcons[data.weather[0].icon] || clear_icon;
       setWeatherData({
         humidity: data.main.humidity,
-        windSpeed: data.wind.speed,
+        windSpeed: Math.round(data.wind.speed * 3.6), // m/s to km/h
         temperature: Math.floor(data.main.temp),
         location: data.name,
         Icon: icon,
@@ -166,7 +166,7 @@ const Weather = () => {
             <div className="col">
               <img src={wind_icon} alt="" />
               <div>
-                <p>{weatherData.windSpeed} Km/h</p>
+                <p>{weatherData.windSpeed} km/h</p>
                 <span>Wind Speed</span>
               </div>
             </div>
