@@ -23,3 +23,5 @@ npm run dev
 ```
 
 The app asks for your own free [OpenWeather API key](https://home.openweathermap.org/api_keys) the first time you open it. The key is saved in your browser and sent only to OpenWeather. Click **Remove API key** to clear it.
+
+Here is the Deployed link: https://weather-app-4ks9.vercel.app/
