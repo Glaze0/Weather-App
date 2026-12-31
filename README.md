@@ -16,14 +16,10 @@ cd Weather-App
 npm install
 ```
 
-The app needs a free [OpenWeather API key](https://home.openweathermap.org/api_keys). Copy `.env.example` to `.env` and put your key in it:
-
-```
-VITE_APP_ID=your_openweather_api_key
-```
-
-Then start the app:
+Start the app:
 
 ```
 npm run dev
 ```
+
+The app asks for your own free [OpenWeather API key](https://home.openweathermap.org/api_keys) the first time you open it. The key is saved in your browser and sent only to OpenWeather. Click **Remove API key** to clear it.

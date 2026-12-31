@@ -10,14 +10,28 @@ import wind_icon from "../assets/wind.png";
 import humidity_icon from "../assets/humidity.png";
 
 const Weather = () => {
-  if (location === "") {
-    alert("Enter City Name");
-    return;
-  }
-
   const inputRef = useRef();
 
   const [weatherData, setWeatherData] = useState(false);
+  const [apiKey, setApiKey] = useState(
+    () => localStorage.getItem("openweather_api_key") || ""
+  );
+  const [keyInput, setKeyInput] = useState("");
+
+  const saveKey = (event) => {
+    event.preventDefault();
+    const key = keyInput.trim();
+    if (!key) return;
+    localStorage.setItem("openweather_api_key", key);
+    setApiKey(key);
+    setKeyInput("");
+  };
+
+  const removeKey = () => {
+    localStorage.removeItem("openweather_api_key");
+    setApiKey("");
+    setWeatherData(false);
+  };
 
   const allIcons = {
     "01d": clear_icon,
@@ -33,12 +47,24 @@ const Weather = () => {
   };
 
   const search = async (city) => {
+    if (!city.trim()) {
+      alert("Enter City Name");
+      return;
+    }
+
     try {
-      const url = `https://api.openweathermap.org/data/2.5/weather?q=${city}&units=metric&appid=${
-        import.meta.env.VITE_APP_ID
-      }`;
+      const url = `https://api.openweathermap.org/data/2.5/weather?q=${encodeURIComponent(
+        city
+      )}&units=metric&appid=${encodeURIComponent(apiKey)}`;
       const response = await fetch(url);
       const data = await response.json();
+
+      if (response.status === 401) {
+        alert(
+          "OpenWeather didn't accept this API key. Check it, or wait a while if it's new."
+        );
+        return;
+      }
 
       if (!response.ok) {
         alert(data.message);
@@ -60,6 +86,59 @@ const Weather = () => {
   };
 
   
+
+  if (!apiKey) {
+    return (
+      <>
+        <div className="weather">
+          <form className="key-form" onSubmit={saveKey}>
+            <label htmlFor="api-key">Enter your OpenWeather API key</label>
+            <input
+              id="api-key"
+              type="password"
+              autoComplete="off"
+              placeholder="API key"
+              value={keyInput}
+              onChange={(event) => setKeyInput(event.target.value)}
+            />
+            <button type="submit">Save key</button>
+            <p>
+              Your key is saved only in this browser and sent only to
+              OpenWeather.
+            </p>
+          </form>
+        </div>
+        <aside className="key-help">
+          <h2>Where do I get a key?</h2>
+          <ol>
+            <li>
+              <a
+                href="https://home.openweathermap.org/users/sign_up"
+                target="_blank"
+                rel="noreferrer"
+              >
+                Create a free OpenWeather account
+              </a>{" "}
+              and confirm your email.
+            </li>
+            <li>
+              Open the{" "}
+              <a
+                href="https://home.openweathermap.org/api_keys"
+                target="_blank"
+                rel="noreferrer"
+              >
+                API keys page
+              </a>
+              .
+            </li>
+            <li>Copy your key and paste it in the box.</li>
+          </ol>
+          <p>A new key can take a couple of hours to start working.</p>
+        </aside>
+      </>
+    );
+  }
 
   return (
     <div className="weather">
@@ -96,6 +175,9 @@ const Weather = () => {
       ) : (
         <></>
       )}
+      <button type="button" className="remove-key" onClick={removeKey}>
+        Remove API key
+      </button>
     </div>
   );
 };

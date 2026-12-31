@@ -65,3 +65,75 @@
   width: 30px;
   margin-top: 10px;
 }
+.key-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  width: 260px;
+  max-width: 100%;
+  color: #fff;
+}
+.key-form label {
+  font-size: 16px;
+}
+.key-form input {
+  height: 50px;
+  border: none;
+  border-radius: 35px;
+  padding: 0 25px;
+  color: #626262;
+  background: #ebfffc;
+  font-size: 18px;
+}
+.key-form button {
+  height: 45px;
+  border: none;
+  border-radius: 35px;
+  background: #ebfffc;
+  color: #2f4680;
+  font-size: 16px;
+  cursor: pointer;
+}
+.key-form p {
+  font-size: 14px;
+}
+.key-help {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  width: 270px;
+  padding: 20px;
+  border-radius: 20px;
+  background: #fff;
+  color: #2f4680;
+  font-size: 14px;
+}
+.key-help h2 {
+  font-size: 16px;
+  margin-bottom: 10px;
+}
+.key-help ol {
+  padding-left: 18px;
+}
+.key-help li {
+  margin-bottom: 8px;
+}
+.key-help a {
+  color: #500ae4;
+}
+/* Not enough room for the corner: put the help below the form */
+@media (max-width: 1000px), (max-height: 500px) {
+  .key-help {
+    position: static;
+    place-self: start center;
+  }
+}
+.remove-key {
+  margin-top: 25px;
+  border: none;
+  background: none;
+  color: #fff;
+  font-size: 14px;
+  text-decoration: underline;
+  cursor: pointer;
+}
